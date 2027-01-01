@@ -67,7 +67,7 @@ const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunda
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const sourceData=JSON.parse(document.getElementById("menu-data").textContent);
 const emptyDays=()=>Object.fromEntries(DAYS.map(d=>[d,{}]));
-const data=sourceData.teams?sourceData:{teams:{women:sourceData,men:{week:sourceData.week,days:emptyDays(),types:{}}}};
+const data=sourceData.teams?sourceData:{teams:{women:{week:sourceData.week,days:emptyDays(),types:{}},men:sourceData}};
 let team="women",day=DAYS[(new Date().getDay()+6)%7],load="mod",tab=location.hash==="#staff"?"staff":"menu",drafts={women:null,men:null},pick="all",kg=105;
 try{kg=Math.min(135,Math.max(80,+localStorage.getItem("fuel-kg")||105))}catch{}
 const $=id=>document.getElementById(id),teamData=()=>data.teams[team],teamName=t=>t==="women"?"Women's team":"Men's team",typeOf=d=>(teamData().types&&teamData().types[d])||"",loadFor=t=>/high|hard|match|game/i.test(t)?"hard":/off|rest|recovery|low|easy/i.test(t)?"easy":"mod";
